@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as RootRouteImport } from './routes/root'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as CollectionsRouteImport } from './routes/collections'
@@ -19,6 +20,11 @@ import { Route as ProductHandleRouteImport } from './routes/product.$handle'
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RootRoute = RootRouteImport.update({
+  id: '/root',
+  path: '/root',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/collections': typeof CollectionsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
+  '/root': typeof RootRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/product/$handle': typeof ProductHandleRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/collections': typeof CollectionsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
+  '/root': typeof RootRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/product/$handle': typeof ProductHandleRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/collections': typeof CollectionsRoute
   '/how-it-works': typeof HowItWorksRoute
   '/journal': typeof JournalRoute
+  '/root': typeof RootRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/product/$handle': typeof ProductHandleRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/how-it-works'
     | '/journal'
+    | '/root'
     | '/sitemap.xml'
     | '/product/$handle'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/how-it-works'
     | '/journal'
+    | '/root'
     | '/sitemap.xml'
     | '/product/$handle'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/collections'
     | '/how-it-works'
     | '/journal'
+    | '/root'
     | '/sitemap.xml'
     | '/product/$handle'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   CollectionsRoute: typeof CollectionsRoute
   HowItWorksRoute: typeof HowItWorksRoute
   JournalRoute: typeof JournalRoute
+  RootRoute: typeof RootRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ProductHandleRoute: typeof ProductHandleRoute
 }
@@ -115,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/root': {
+      id: '/root'
+      path: '/root'
+      fullPath: '/root'
+      preLoaderRoute: typeof RootRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   CollectionsRoute: CollectionsRoute,
   HowItWorksRoute: HowItWorksRoute,
   JournalRoute: JournalRoute,
+  RootRoute: RootRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ProductHandleRoute: ProductHandleRoute,
 }
