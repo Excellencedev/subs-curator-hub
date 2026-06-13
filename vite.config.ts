@@ -10,21 +10,8 @@ const base = process.env.GITHUB_PAGES_BASE || "/";
 
 export default defineConfig({
   vite: { base },
+  nitro: false,
   tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
     server: { entry: "server" },
-    pages: [
-      { path: "/", prerender: { enabled: true } },
-      { path: "/root", prerender: { enabled: true } },
-      { path: "/collections", prerender: { enabled: true } },
-      { path: "/how-it-works", prerender: { enabled: true } },
-      { path: "/journal", prerender: { enabled: true } },
-    ],
-    prerender: {
-      enabled: true,
-      autoStaticPathsDiscovery: false,
-      crawlLinks: false,
-    },
   },
 });
