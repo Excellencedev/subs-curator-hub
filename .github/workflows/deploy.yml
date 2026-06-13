@@ -36,23 +36,13 @@ jobs:
 
       - name: Prepare static files
         run: |
-          mkdir -p _site
-          # TanStack Start + nitro outputs client assets to dist/ or .output/public/
-          # Try common output directories
-          if [ -d "dist" ]; then
-            cp -r dist/* _site/
-          elif [ -d ".output/public" ]; then
-            cp -r .output/public/* _site/
-          fi
           # SPA fallback: copy index.html to 404.html so client-side routing works on GitHub Pages
-          if [ -f "_site/index.html" ]; then
-            cp _site/index.html _site/404.html
-          fi
+          cp dist/client/index.html dist/client/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist/client
 
   deploy:
     needs: build
